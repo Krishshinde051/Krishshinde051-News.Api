@@ -1,10 +1,14 @@
 import sys
+import os
 import requests
+from dotenv import load_dotenv
 
 sys.stdout.reconfigure(encoding='utf-8')
 
+load_dotenv()
+
 query = "Artificial Intelligence"
-api = "3fb8423d16834299bc1ed749b1add196"
+api = os.getenv("NEWS_API_KEY")
 
 url = f"https://newsapi.org/v2/everything?q={query}&from=2025-11-15&sortBy=publishedAt&apiKey={api}"
 
